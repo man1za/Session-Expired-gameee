@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     private Transform cameraTransform;
     private float verticalVelocity;
     private float pitch;
+    private Vector3 spawnPoint;
 
     private void Awake()
     {
@@ -21,6 +22,7 @@ public class PlayerController : MonoBehaviour
         cameraTransform = GetComponentInChildren<Camera>().transform;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        spawnPoint = transform.position;
     }
 
 
@@ -60,5 +62,30 @@ public class PlayerController : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
-    
+    private void Update()
+    {
+        Look();
+        Move();
+        if (transform.position.y < -15f)
+        {
+            Respawn();
+        } 
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.normal.y > 0.8f && hit.collider.name.StartsWith("Platform"))
+        {
+            Transform platform = hit.collider.transform;
+            spawnPoint = platform.position + Vector3.up * (platform.localScale.y / 2f + 0.2f);
+        }
+    }
+
+        private void Respawn()
+    {
+        controller.enabled = false;
+        transform.position = spawnPoint;
+        controller.enabled = true;
+        verticalVelocity = 0f;
+    }
 }
