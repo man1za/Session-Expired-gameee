@@ -8,13 +8,11 @@ public class StartMenu : MonoBehaviour
     public Button loadButton;
     public TMP_Text messageText;
     public string firstLevelScene = "Level1";
+    [SerializeField] private ComputerInteract computer;
+    [SerializeField] private DoorToLevel door;
 
     void Start()
     {
-        // make sure the mouse is usable in the menu
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
         loadButton.interactable = SaveSystem.HasSave();
         if (messageText != null) messageText.text = "";
     }
@@ -22,18 +20,27 @@ public class StartMenu : MonoBehaviour
     public void OnYes()
     {
         SaveSystem.Delete();
-        StoryProgress.Instance.ResetProgress();
-        SceneManager.LoadScene(firstLevelScene);
+        if (StoryProgress.Instance != null) StoryProgress.Instance.ResetProgress();
+
+        // The level is loaded only when the player walks through the door
+        door.Unlock(firstLevelScene);
+        computer.Close();
     }
 
     public void OnNo()
     {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 
     public void OnLoadGame()
     {
-        if (SaveSystem.TryLoad(out SaveData data))
+        if (SaveSystem.TryLoad(out SaveData data)
+            && !string.IsNullOrEmpty(data.sceneName)
+            && Application.CanStreamedLevelBeLoaded(data.sceneName))
         {
             StoryProgress.Instance.ApplySaveData(data);
             SceneManager.LoadScene(data.sceneName);
