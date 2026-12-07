@@ -44,7 +44,7 @@ public class PlayerController : MonoBehaviour
             verticalVelocity = -2f;
         }
 
-        if (Input.GetButtonDown("Jump") && controller.isGrounded)
+        if (Input.GetButton("Jump") && controller.isGrounded)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
