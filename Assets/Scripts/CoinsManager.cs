@@ -3,15 +3,23 @@ using TMPro;
 
 public class CoinsManager : MonoBehaviour
 {
-
     public static CoinsManager Instance { get; private set; }
     [SerializeField] private TextMeshProUGUI coinsText;
-    public int Coins { get; private set; }
+
+    // Coins are stored in StoryProgress, this script only shows them on screen
+    public int Coins
+    {
+        get
+        {
+            return StoryProgress.Instance != null ? StoryProgress.Instance.Coins : 0;
+        }
+    }
 
     private void Awake()
     {
         Instance = this;
     }
+
     private void Start()
     {
         UpdateUI();
@@ -19,28 +27,21 @@ public class CoinsManager : MonoBehaviour
 
     public void AddCoins(int amount)
     {
-        if (amount <= 0)
-        { return; }
+        if (amount <= 0) return;
 
-        Coins += amount;
+        if (StoryProgress.Instance != null)
+            StoryProgress.Instance.AddCoins(amount);
+
         UpdateUI();
     }
 
     public bool SpendCoins(int amount)
     {
-        if (amount <= 0 || amount > Coins)
-        {
-            return false; 
-        }
-        Coins -= amount;
-        UpdateUI();
-        return true;
-    }
+        if (StoryProgress.Instance == null) return false;
 
-    public void SetCoins(int value)
-    {
-        Coins = Mathf.Max(0, value);
+        bool ok = StoryProgress.Instance.SpendCoins(amount);
         UpdateUI();
+        return ok;
     }
 
     void UpdateUI()

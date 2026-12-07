@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class StoryProgress : MonoBehaviour
 {
@@ -30,7 +31,11 @@ public class StoryProgress : MonoBehaviour
 
     public void AddCoins(int amount)
     {
-        if (amount > 0) Coins += amount;
+        if (amount > 0)
+        {
+            Coins += amount;
+            SaveGame();
+        }
     }
 
     public bool SpendCoins(int amount)
@@ -38,5 +43,37 @@ public class StoryProgress : MonoBehaviour
         if (amount <= 0 || amount > Coins) return false;
         Coins -= amount;
         return true;
+    }
+
+    // ---------- Save / Load ----------
+
+    public SaveData ToSaveData()
+    {
+        SaveData data = new SaveData();
+        data.coins = Coins;
+        data.storyItems = new List<string>(items);
+        data.sceneName = SceneManager.GetActiveScene().name;
+        return data;
+    }
+
+    public void ApplySaveData(SaveData data)
+    {
+        Coins = Mathf.Max(0, data.coins);
+        items.Clear();
+        foreach (string id in data.storyItems)
+        {
+            if (!string.IsNullOrEmpty(id)) items.Add(id);
+        }
+    }
+
+    public void ResetProgress()
+    {
+        Coins = 0;
+        items.Clear();
+    }
+
+    public void SaveGame()
+    {
+        SaveSystem.Save(ToSaveData());
     }
 }

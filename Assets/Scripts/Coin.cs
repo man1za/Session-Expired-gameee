@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Coin : MonoBehaviour
@@ -13,18 +12,12 @@ public class Coin : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
-        
-            return;
-        
-        if (CoinsManager.Instance != null)
-        
-            CoinsManager.Instance.AddCoins(value);
-        Destroy(gameObject);
-        
-        
-        
-    }
+        if (!other.CompareTag("Player")) return;
 
-   
+        if (CoinsManager.Instance != null)
+        {
+            CoinsManager.Instance.AddCoins(value);
+        }
+        Destroy(gameObject);
+    }
 }

@@ -12,6 +12,7 @@ public class DialogueUI : MonoBehaviour
     private string[] currentLines;
     private int index;
     private int openedFrame = -1;
+    public int ClosedFrame { get; private set; } = -1;
     private System.Action onFinished;
 
     public bool IsOpen { get; private set; }
@@ -53,10 +54,12 @@ public class DialogueUI : MonoBehaviour
         }
     }
 
-    private void Close()
+   
+     private void Close()
     {
         panel.SetActive(false);
         IsOpen = false;
+        ClosedFrame = Time.frameCount;   // remember the frame when we closed
         var cb = onFinished;
         onFinished = null;
         cb?.Invoke();   // give the item AFTER the dialogue ends

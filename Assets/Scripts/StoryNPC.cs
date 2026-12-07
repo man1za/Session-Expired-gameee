@@ -39,7 +39,7 @@ public class StoryNpc : MonoBehaviour
         bool dialogueOpen = DialogueUI.Instance.IsOpen;
         if (interactPrompt != null) interactPrompt.gameObject.SetActive(!dialogueOpen);
 
-        if (!dialogueOpen && Input.GetKeyDown(KeyCode.E))
+        if (!dialogueOpen && Time.frameCount != DialogueUI.Instance.ClosedFrame && Input.GetKeyDown(KeyCode.E))
         {
             if (StoryProgress.Instance.HasStoryItem(itemId))
             {
@@ -50,6 +50,7 @@ public class StoryNpc : MonoBehaviour
                 DialogueUI.Instance.Open(npcName, firstLines, () =>
                 {
                     StoryProgress.Instance.AddStoryItem(itemId);
+                    StoryProgress.Instance.SaveGame();
                     ItemPopup.Instance?.Show(itemMessage, itemIcon);
                 });
             }
