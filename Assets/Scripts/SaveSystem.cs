@@ -56,7 +56,7 @@ public static class SaveSystem
 
     public static void Delete()
     {
-        PlayerPrefs.DeleteKey(Key);
+        PlayerPrefs.DeleteKey("SaveData");
         PlayerPrefs.Save();
     }
 }

@@ -654,8 +654,8 @@ Transform:
   m_GameObject: {fileID: 483010289}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.3168, y: -0.39066005, z: -0.099999905}
-  m_LocalScale: {x: 2, y: 2, z: 0.2}
+  m_LocalPosition: {x: 0.3168, y: -0.1451, z: -0.099999905}
+  m_LocalScale: {x: 2, y: 2.4912, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1785534947}
@@ -1062,6 +1062,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5259931155675106124, guid: 69dd72759d75e21479de8a11af0d60c8, type: 3}
+      propertyPath: walkSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5914442473792416626, guid: 69dd72759d75e21479de8a11af0d60c8, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2517,6 +2521,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f972572164194234fad54f0923ad3c2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryProgress
+  GameCompleted: 0
 --- !u!4 &1724518776
 Transform:
   m_ObjectHideFlags: 0
@@ -2560,8 +2565,8 @@ Transform:
   m_GameObject: {fileID: 1742205680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.75, z: -4}
-  m_LocalScale: {x: 2, y: 1.5, z: 0.2}
+  m_LocalPosition: {x: 0, y: 2.9823, z: -4}
+  m_LocalScale: {x: 2, y: 1.0353, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 763987934}

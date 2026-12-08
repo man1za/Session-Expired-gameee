@@ -76,4 +76,27 @@ public class StoryProgress : MonoBehaviour
     {
         SaveSystem.Save(ToSaveData());
     }
+
+    public bool GameCompleted;
+
+    public bool HasAllItems()
+    {
+        return HasStoryItem("story_item_1")
+            && HasStoryItem("story_item_2")
+            && HasStoryItem("story_item_3");
+    }
+
+    public void ResetAll()
+    {
+        Coins = 0;
+        GameCompleted = false;
+        items.Clear();
+        PlayerPrefs.DeleteKey("твой_ключ");
+    }
+    public bool TrySpendCoins(int amount)
+    {
+        if (amount <= 0 || Coins < amount) return false;
+        Coins -= amount;
+        return true;
+    }
 }

@@ -327,7 +327,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3932450643386648059, guid: 0f652e8876c4f7f408a3c2ac99be2dc9, type: 3}
       propertyPath: nextSceneName
-      value: Final
+      value: Level3
       objectReference: {fileID: 0}
     - target: {fileID: 5596852499183226122, guid: 0f652e8876c4f7f408a3c2ac99be2dc9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1173,6 +1173,8 @@ MonoBehaviour:
   firstLines:
   - 'Hi. '
   - 'Did i see u? '
+  - ...
+  - ...
   - ...
   - I do know you after all I remember now.
   - Take it.
@@ -3195,6 +3197,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5259931155675106124, guid: 69dd72759d75e21479de8a11af0d60c8, type: 3}
+      propertyPath: walkSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5914442473792416626, guid: 69dd72759d75e21479de8a11af0d60c8, type: 3}
       propertyPath: m_Name
       value: Player
