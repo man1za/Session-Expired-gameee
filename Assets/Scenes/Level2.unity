@@ -462,8 +462,8 @@ Transform:
   m_GameObject: {fileID: 337212192}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 39.64}
-  m_LocalScale: {x: 4, y: 1, z: 4}
+  m_LocalPosition: {x: -2.5533, y: 0.4094, z: 44.2151}
+  m_LocalScale: {x: 14.855809, y: 0.8189, z: 13.1504}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1372761283}
@@ -1087,7 +1087,7 @@ GameObject:
   - component: {fileID: 648204317}
   - component: {fileID: 648204316}
   m_Layer: 0
-  m_Name: NPC_Level1
+  m_Name: NPC_Level2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1105,18 +1105,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fb07c10356b35948b5a40ba60ca2f87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryNpc
-  npcName: Mr.Palkich
-  itemId: story_item_1
-  itemMessage: "You\u2019ve received a plunger! It\u2019ll come in handy..."
+  npcName: Cat
+  itemId: story_item_2
+  itemMessage: "You\u2019ve received a chocolate bar! It\u2019ll come in handy..."
   itemIcon: {fileID: -2087002263143928900, guid: 029644ae3cd01214ea49e609e2d8981b, type: 3}
   firstLines:
-  - 'Heyy, traveler, i''ve been waiting for you.. '
-  - 'But... i don''t remember what''s ur name.. '
-  - 'Idk.. Jayson? Anna? Michael?  '
-  - 'Um.. anyway! Take this strange stuff. I think u''ll need this. '
-  - BB!
+  - 'Hi. '
+  - 'Did i see u? '
+  - ...
+  - I do know you after all I remember now.
+  - Take it.
   afterLines:
-  - I said BYEEE
+  - ...
   interactPrompt: {fileID: 1373648590}
 --- !u!136 &648204317
 CapsuleCollider:
@@ -1166,7 +1166,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e6f3ba06fcfef5446997e197ee65a16d, type: 2}
+  - {fileID: 2100000, guid: f55a0cc76c482ad4fa5f682c1f9492cb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1207,7 +1207,7 @@ Transform:
   m_GameObject: {fileID: 648204315}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.47376, y: 1, z: -3.3}
+  m_LocalPosition: {x: -6.56, y: 1.881, z: 46.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1462,50 +1462,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 706706846}
   m_CullTransparentMesh: 1
---- !u!1 &712200810
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 712200812}
-  - component: {fileID: 712200811}
-  m_Layer: 0
-  m_Name: StoryProgress
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &712200811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 712200810}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f972572164194234fad54f0923ad3c2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoryProgress
---- !u!4 &712200812
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 712200810}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -166.78984, y: 0, z: 898.4451}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &712873814
 GameObject:
   m_ObjectHideFlags: 0
@@ -3300,6 +3256,5 @@ SceneRoots:
   - {fileID: 1996242293}
   - {fileID: 382403241}
   - {fileID: 2137477088}
-  - {fileID: 712200812}
   - {fileID: 648204320}
   - {fileID: 1696893593}
